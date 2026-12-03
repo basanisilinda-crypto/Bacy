@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "generate": "node scripts/generate.mjs",
-    "test": "npm run generate && node --test test/worker.test.js",
+    "test": "npm run generate && node --test test/*.test.js",
     "build": "npm run generate && wrangler deploy --dry-run --outdir dist",
     "deploy": "npm run test && wrangler deploy"
   },
