@@ -5,11 +5,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -45,6 +47,8 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun KgStatusScreen() {
+    var executionMessage by remember { mutableStateOf("No execution request has been sent.") }
+
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = Ink
@@ -93,10 +97,35 @@ private fun KgStatusScreen() {
                 )
                 Spacer(Modifier.height(14.dp))
                 Text(
-                    text = "A verified LOCKED or ACTIVE result requires a supported Samsung-authorized KG status service. No status change has been performed.",
+                    text = "A verified LOCKED or ACTIVE result requires a supported Samsung-authorized KG status service.",
                     color = Muted,
                     fontSize = 13.sp,
                     lineHeight = 19.sp
+                )
+                Spacer(Modifier.height(24.dp))
+                Button(
+                    onClick = {
+                        executionMessage =
+                            "NOT SENT: Samsung-authorized KG service is not configured. No device state was changed."
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Accent,
+                        contentColor = Ink
+                    )
+                ) {
+                    Text(
+                        text = "START EXECUTION",
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.sp
+                    )
+                }
+                Spacer(Modifier.height(14.dp))
+                Text(
+                    text = executionMessage,
+                    color = Muted,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp
                 )
             }
         }
