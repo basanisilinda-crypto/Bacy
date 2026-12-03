@@ -1,0 +1,42 @@
+name: System Health Recovery checks
+
+on:
+  push:
+    branches:
+      - feature/system-health-recovery-2026-12-03
+    paths:
+      - 'loop-secure/backend/static/**'
+      - 'loop-secure/cloudflare-admin/**'
+      - 'loop-secure/tools/build_cloudflare_admin.py'
+      - '.github/workflows/system-health-recovery-checks.yml'
+  pull_request:
+    paths:
+      - 'loop-secure/backend/static/**'
+      - 'loop-secure/cloudflare-admin/**'
+      - 'loop-secure/tools/build_cloudflare_admin.py'
+
+permissions:
+  contents: read
+
+jobs:
+  cloudflare-admin-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: loop-secure/cloudflare-admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: loop-secure/cloudflare-admin/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run Worker and System Health UI tests
+        run: npm test
+      - name: Build Worker without deploying
+        run: npm run build
