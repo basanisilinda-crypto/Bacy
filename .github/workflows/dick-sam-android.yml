@@ -4,7 +4,9 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "dick-sam/**"
+      - "app/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
       - ".github/workflows/dick-sam-android.yml"
 
 permissions:
@@ -13,9 +15,6 @@ permissions:
 jobs:
   android-debug:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: dick-sam
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -34,5 +33,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dick-sam-debug-apk
-          path: dick-sam/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
