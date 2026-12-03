@@ -1,17 +1,17 @@
-# DICK SAM — Android foundation
+# DICK SAM — Knox Guard status
 
-Native Android Kotlin + Jetpack Compose starter. The interface uses graphite, warm silver and restrained typography.
+A minimal native Android Kotlin + Jetpack Compose app with one screen: Knox Guard status.
 
-## Scope of this first milestone
-- Real local Android device information (manufacturer, model, Android release, security patch).
-- USB host device enumeration exposed by Android.
-- Honest, explicit KG status: **Not verified** until connected to a real supported status source.
-- No mock devices, simulated operation results, admin dashboard or backend credentials.
+## Current behavior
+- Shows **NOT VERIFIED** until a supported Samsung-authorized KG status source is integrated.
+- Does not display invented LOCKED or ACTIVE results.
+- Does not perform or claim a KG release.
+- No device dashboard, USB tools, sample records, or unrelated functionality.
 
 ## Build
-Open the `dick-sam` directory in Android Studio, allow Gradle sync, and build the `app` debug variant.
+Open the Android project in Android Studio, allow Gradle sync, and build the `app` debug variant.
 
 Package: `com.dicksam`
 
-## Important implementation boundary
-This foundation does not contain a Knox Guard bypass or restriction-circumvention routine. A real KG status or release workflow must use a supported, authorized integration and be tested against supported Samsung devices. The app must never report success without a verified result.
+## Status and release integration
+A real LOCKED or ACTIVE result, and any release request, must come from a supported Samsung-authorized service and be verified from its response. The app does not contain a Knox Guard bypass or restriction-circumvention routine.
